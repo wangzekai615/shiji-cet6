@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <meta name="description" content="为英语六级学习者量身安排的轻量学习计划。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>拾级 · 六级学习</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="拾级首页"><span class="brand-mark">拾</span><span>拾级<span class="brand-dot">.</span></span></a>
+      <button class="icon-button" id="installBtn" aria-label="安装应用" title="安装到手机" hidden>⇩</button>
+      <div class="avatar" aria-label="个人中心">同</div>
+    </header>
+
+    <main>
+      <section id="homeView" class="view">
+        <div class="greeting-row"><div><p class="eyebrow" id="todayLabel">今天也向前一点</p><h1>你好，同学 <span class="wave">✳</span></h1></div><div class="streak"><span>✦</span> <strong id="streakCount">0</strong><small>天连续</small></div></div>
+        <section class="hero-card">
+          <div class="hero-copy"><div class="pill light-pill"><span class="pulse"></span><span id="heroEyebrow">先了解你的起点</span></div><h2 id="heroTitle">做一次小测，<br>让计划更适合你。</h2><p id="heroText">不用一次学很久。先花几分钟看看词汇、听力、阅读和表达的现状。</p><button id="heroAction" class="button button-light">开始初始测评 <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="book"><i></i><b>6</b></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>今天的轻任务</h2></div><span class="time-chip">随时开始</span></div>
+        <div class="task-list" id="taskList"></div>
+
+        <section class="progress-card"><div class="progress-top"><div><p class="eyebrow">本周小结</p><h3>稳稳积累，慢慢变强</h3></div><span class="progress-icon">↗</span></div><div class="progress-line"><div class="progress-fill" id="weekProgress"></div></div><div class="progress-bottom"><span id="weekText">完成 0 / 5 次练习</span><span id="weekPercent">0%</span></div></section>
+        <footer class="footer-note">每次一点点，也是在进步 <span>✦</span> · <a class="vocab-credit" href="vocab-sources.html" target="_blank" rel="noopener">词库来源</a></footer>
+      </section>
+
+      <section id="planView" class="view hidden">
+        <div class="page-intro"><p class="eyebrow">YOUR PERSONAL PLAN</p><h1>你的六级学习计划</h1><p>根据初始测评安排，随时可开始；每完成一次练习，就把计划向前推进一点。</p></div>
+        <div class="plan-summary" id="planSummary"></div>
+        <div class="section-heading plan-heading"><div><p class="eyebrow">FOCUS AREAS</p><h2>当前提升重点</h2></div></div>
+        <div class="focus-grid" id="focusGrid"></div>
+        <div class="section-heading plan-heading"><div><p class="eyebrow">YOUR NEXT STEPS</p><h2>本周建议</h2></div><span class="time-chip">灵活安排</span></div>
+        <div class="weekly-plan" id="weeklyPlan"></div>
+        <button class="button button-outline full-button" id="retakeBtn">重新做一次能力测评 <span>↻</span></button>
+      </section>
+
+      <section id="testView" class="view hidden">
+        <div class="test-top"><button class="back-button" id="exitTest">← 返回</button><span class="test-label">起点小测</span><span id="testCounter">1 / 8</span></div>
+        <div class="test-progress"><div id="testProgress"></div></div>
+        <div class="test-content"><div class="test-kind" id="testKind">词汇 · 约1分钟</div><h1 id="questionText"></h1><p class="question-hint" id="questionHint"></p><div class="options" id="options"></div><button class="button button-dark full-button" id="nextQuestion" disabled>下一题 <span>→</span></button><p class="test-footnote">这是用于制定学习计划的轻量自测，不是正式考试。</p></div>
+      </section>
+
+      <section id="sessionView" class="view hidden">
+        <div class="test-top"><button class="back-button" id="closeSession">← 返回</button><span class="test-label">专注一下</span><span class="session-mini">✦ 微学习</span></div>
+        <div class="session-card"><div class="session-symbol" id="sessionSymbol">Aa</div><p class="eyebrow" id="sessionCategory">词汇积累</p><h1 id="sessionTitle">开始练习</h1><p id="sessionPrompt" class="session-prompt"></p><div id="sessionBody" class="session-body"></div><div class="timer-wrap"><div class="timer-ring"><span id="timerValue">05:00</span><small>专注时间</small></div></div><button id="sessionDone" class="button button-dark full-button">完成这次练习 <span>✓</span></button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav"><button class="nav-item active" data-view="homeView"><span>⌂</span><small>首页</small></button><button class="nav-item" data-view="planView"><span>▤</span><small>学习计划</small></button></nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="vocab-data.js"></script>
+  <script src="listening-data.js"></script>
+  <script src="listening-client.js"></script>
+  <script src="reading-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

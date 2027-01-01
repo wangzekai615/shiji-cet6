@@ -1,0 +1,12 @@
+{
+  "name": "shiji-cet6",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾级英语六级学习应用，含新闻听力与每日阅读服务",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "start": "node news-server.js",
+    "check": "node --check news-server.js && node --check news-service.js && node --check reading-service.js && node --check listening-client.js && node --check reading-client.js && node --check app.js && node --check sw.js",
+    "test": "node tests/news-service.test.js && node tests/reading-service.test.js && node tests/listening-content.test.js"
+  }
+}
