@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: shiji-cet6
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm run check && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /tmp/shiji-data

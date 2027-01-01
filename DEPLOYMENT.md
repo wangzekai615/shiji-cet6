@@ -42,6 +42,12 @@ docker compose logs --tail=50 shiji
 
 镜像仅复制指定应用文件、本地听力练习和测试，不复制 `data/` 新闻缓存、账号配置或部署包。
 
+## 使用 Render 部署
+
+仓库根目录已经提供 `render.yaml`。在 Render 控制台选择 **New → Blueprint**，连接私有仓库 `wangzekai615/shiji-cet6`，选择 `main` 分支并创建服务即可。Render 会执行 `npm run check && npm test`，通过后运行 `npm start`，并使用 `/healthz` 检查服务。
+
+免费实例可能在一段时间无访问后休眠，第一次打开会等待实例唤醒；免费实例的本地文件系统也不是持久磁盘，因此新闻缓存丢失后会重新从在线来源获取。若需要全天常驻和持久化缓存，应在 Render 选择支持持久磁盘的付费实例，并把 `DATA_DIR` 改为磁盘挂载路径。创建收费实例或磁盘前，请先确认价格。
+
 ## 上线验证
 
 ```sh
